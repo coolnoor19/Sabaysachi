@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { NAV, PROFILE } from '@/lib/data';
 import MobileMenu from './MobileMenu';
+import Image from 'next/image';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -26,14 +27,26 @@ export default function Header() {
         initial={{ y: -40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
-          scrolled || open ? 'bg-ink/85 backdrop-blur-md border-b border-white/10 py-3' : 'bg-transparent py-5 md:py-6'
-        }`}
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${scrolled || open ? 'bg-ink/85 backdrop-blur-md border-b border-white/10 py-3' : 'bg-transparent py-5 md:py-6'
+          }`}
       >
         <div className="max-w-[1400px] mx-auto px-5 md:px-10 flex items-center justify-between gap-4">
-          <a href="#top" data-cursor="link" className="flex items-center gap-2 font-display text-lg md:text-xl tracking-tight">
+          {/* <a href="#top" data-cursor="link" className="flex items-center gap-2 font-display text-lg md:text-xl tracking-tight">
             <span className="w-2 h-2 rounded-full bg-lime pulse-dot" />
             <span className="italic">Sabaysachi</span><span className="font-bold">.</span>
+          </a> */}
+          <a
+            href="#top"
+            data-cursor="link"
+            className="flex items-center"
+          >
+            <Image
+              src="/navbarlogo.png"
+              alt="Sabaysachi Logo"
+              width={90}
+              height={40}
+              className="object-contain"
+            />
           </a>
 
           <ul className="hidden lg:flex items-center gap-7">
