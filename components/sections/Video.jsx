@@ -1,11 +1,82 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Play, Volume2, ExternalLink } from 'lucide-react';
+import { Play, Volume2, ExternalLink, ArrowUpRight } from 'lucide-react';
 import FadeUp from '@/components/ui/FadeUp';
 
 const VIDEO_ID = 'Nvflsh2b4Jw';
 const START = 887;
 const YT_URL = `https://www.youtube.com/watch?v=${VIDEO_ID}&t=${START}s`;
+
+const MORE_VIDEOS = [
+  {
+    id: '7bZ3sXrHIOM',
+    tag: 'Bali Yatra Song 2026',
+    title: 'Ama Kataka',
+    odia: 'ଆମ କଟକ',
+  },
+  {
+    id: 'ttoSoNMpufc',
+    tag: 'Documentary Film',
+    title: 'Mun Kataka Kahuchhi 2',
+    odia: 'ମୁଁ କଟକ କହୁଛି',
+  },
+];
+
+const EASE = 'ease-[cubic-bezier(0.22,1,0.36,1)]';
+
+function VideoCard({ id, tag, title, odia }) {
+  return (
+    <a
+      href={`https://www.youtube.com/watch?v=${id}`}
+      target="_blank"
+      rel="noreferrer"
+      data-cursor="cta"
+      data-cursor-label="Watch"
+      aria-label={`Watch ${title}, ${tag}, on YouTube (opens in new tab)`}
+      className={`group block rounded-lg md:rounded-xl outline-none transition-transform duration-500 ${EASE} hover:-translate-y-1.5 active:translate-y-0 active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-4 focus-visible:ring-offset-ink motion-reduce:transform-none motion-reduce:transition-none`}
+    >
+      <div className="relative aspect-video overflow-hidden rounded-lg md:rounded-xl border border-white/10 bg-ink transition-[border-color,box-shadow] duration-500 group-hover:border-lime/50 group-hover:shadow-2xl group-hover:shadow-lime/10">
+        <img
+          src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+          alt=""
+          loading="lazy"
+          className={`absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ${EASE} group-hover:scale-[1.06] group-focus-visible:scale-[1.06] motion-reduce:transform-none`}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent transition-opacity duration-500 group-hover:opacity-70" />
+
+        {/* Play button */}
+        <span className="absolute bottom-3 left-3 md:bottom-5 md:left-5">
+          <span className="absolute inset-0 rounded-full border border-lime/60 transition-all duration-700 group-hover:scale-[1.6] group-hover:opacity-0 motion-reduce:hidden" />
+          <span className={`relative grid place-items-center w-11 h-11 md:w-14 md:h-14 rounded-full bg-lime text-ink shadow-xl shadow-ink/40 transition-all duration-500 ${EASE} group-hover:scale-110 group-hover:bg-white group-focus-visible:bg-white motion-reduce:transform-none`}>
+            <Play className="w-4 h-4 md:w-5 md:h-5 fill-current ml-0.5" strokeWidth={0} />
+          </span>
+        </span>
+      </div>
+
+      {/* Caption */}
+      <div className="flex items-start justify-between gap-4 pt-4 md:pt-5">
+        <div className="min-w-0">
+          <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-white/50 flex items-center gap-2">
+            <span className={`h-px w-4 bg-lime transition-all duration-500 ${EASE} group-hover:w-8 group-focus-visible:w-8`} />
+            {tag}
+          </p>
+          <h3 className="mt-2 font-display font-medium text-2xl md:text-3xl leading-tight tracking-[-0.02em] transition-colors duration-300 group-hover:text-lime group-focus-visible:text-lime">
+            {title}
+          </h3>
+          <p lang="or" className="mt-1 text-sm text-white/45 transition-colors duration-300 group-hover:text-white/70">
+            {odia}
+          </p>
+        </div>
+
+        {/* Arrow: the icon slides out and a second one slides in */}
+        <span className="relative shrink-0 grid place-items-center w-10 h-10 overflow-hidden rounded-full border border-white/15 text-white/70 transition-colors duration-300 group-hover:bg-lime group-hover:border-lime group-hover:text-ink group-focus-visible:bg-lime group-focus-visible:text-ink">
+          <ArrowUpRight className={`w-4 h-4 transition-transform duration-500 ${EASE} group-hover:translate-x-7 group-hover:-translate-y-7 motion-reduce:transform-none`} />
+          <ArrowUpRight className={`absolute w-4 h-4 -translate-x-7 translate-y-7 transition-transform duration-500 ${EASE} group-hover:translate-x-0 group-hover:translate-y-0 motion-reduce:hidden`} />
+        </span>
+      </div>
+    </a>
+  );
+}
 
 export default function Video() {
   return (
@@ -91,6 +162,14 @@ export default function Video() {
             </div>
           </a>
         </FadeUp>
+
+        <div className="mt-8 md:mt-12 grid gap-10 sm:grid-cols-2 sm:gap-5 md:gap-8">
+          {MORE_VIDEOS.map((video, i) => (
+            <FadeUp key={video.id} delay={i * 0.12}>
+              <VideoCard {...video} />
+            </FadeUp>
+          ))}
+        </div>
       </div>
     </section>
   );
